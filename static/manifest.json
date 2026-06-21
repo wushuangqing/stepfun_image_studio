@@ -1,0 +1,17 @@
+{
+  "name": "StepFun Image Studio",
+  "short_name": "Image Studio",
+  "description": "AI 图片生成 & 编辑工作室",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08090c",
+  "theme_color": "#ff7b4f",
+  "icons": [
+    {
+      "src": "/static/icons/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

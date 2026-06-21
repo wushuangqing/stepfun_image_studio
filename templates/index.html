@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StepFun Image Studio</title>
+<link rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#ff7b4f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css?v=4">
+</head>
+<body>
+
+<!-- ═══════ 背景层 ═══════ -->
+<div class="bg-grain" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- ═══════ Toast ═══════ -->
+<div class="toast error-toast" id="errorToast" role="alert" aria-live="assertive"></div>
+<div class="toast success-toast" id="successToast" role="status" aria-live="polite"></div>
+
+<!-- ═══════ 提示词优化弹窗 ═══════ -->
+<div class="modal-overlay" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptModalTitle" aria-hidden="true">
+  <div class="modal modal--prompt">
+    <div class="modal-header">
+      <h3 id="promptModalTitle"><span class="modal-icon">✨</span> 提示词智能优化</h3>
+    </div>
+    <div id="modalContent" class="modal-body">
+      <div class="enhancing-spinner">
+        <div class="spinner"></div>
+        <span>AI 正在优化提示词...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ Token 套餐弹窗 ═══════ -->
+<div class="modal-overlay" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" aria-hidden="true">
+  <div class="modal modal--account">
+    <div class="modal-header">
+      <h3 id="accountModalTitle"><span class="modal-icon">🪙</span> Token 套餐</h3>
+    </div>
+    <div id="accountContent" class="modal-body">
+      <div class="enhancing-spinner">
+        <div class="spinner"></div>
+        <span>加载中...</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 图库选择弹窗 ═══════ -->
+<div class="modal-overlay" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" aria-hidden="true">
+  <div class="modal modal--gallery">
+    <div class="modal-header">
+      <h3 id="galleryModalTitle"><span class="modal-icon">🖼️</span> 选择图片</h3>
+    </div>
+    <div class="modal-body">
+      <div id="galleryContent">
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-empty">加载中...</div>
+        </div>
+        <div class="history-pager" id="gallery-pager"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn--ghost" id="btn-gallery-cancel">取消</button>
+      <button class="btn btn--primary" id="btnGalleryConfirm">确认选择</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ 主应用 ═══════ -->
+<div class="app">
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo" aria-hidden="true">
+        <img src="/static/icons/logo.svg" alt="" width="28" height="28">
+      </div>
+      <div class="topbar-title">
+        <h1>Image Studio</h1>
+        <span class="topbar-sub">StepFun AI</span>
+      </div>
+    </div>
+    <nav class="mode-switcher" role="tablist" aria-label="工作模式">
+      <button class="mode-btn active" data-mode="text2img" role="tab" aria-selected="true" aria-controls="panel-text2img">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3Z"/></svg>
+        文生图
+      </button>
+      <button class="mode-btn" data-mode="edit" role="tab" aria-selected="false" aria-controls="panel-edit">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        图片编辑
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="btn btn--ghost cmd-trigger" id="btn-cmd-palette" aria-label="命令面板" title="命令面板 (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="btn btn--ghost icon-btn" id="btn-theme" aria-label="切换主题" title="切换深色/浅色主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="btn btn--ghost settings-btn" id="btn-settings" aria-label="设置 API Key">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="settings-key-display">未设置</span>
+      </button>
+      <button class="btn btn--ghost account-btn" id="btn-account" aria-label="查看账户余额">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span id="account-balance">余额</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主体：侧边栏 + 内容区 -->
+  <main class="workspace">
+
+    <!-- ═══ 左侧控制面板 ═══ -->
+    <aside class="sidebar">
+
+      <!-- Tab 切换 -->
+      <nav class="sidebar-tabs" role="tablist">
+        <button class="sidebar-tab active" data-tab="text2img" role="tab" aria-selected="true" aria-controls="panel-text2img">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3Z"/></svg>
+          文生图
+        </button>
+        <button class="sidebar-tab" data-tab="edit" role="tab" aria-selected="false" aria-controls="panel-edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          图片编辑
+        </button>
+      </nav>
+
+      <!-- ═══ 文生图面板 ═══ -->
+      <section class="sidebar-panel active" id="panel-text2img" role="tabpanel">
+
+        <!-- 提示词输入 -->
+        <div class="sidebar-section">
+          <label class="sidebar-label" for="t2i-prompt">画面描述</label>
+          <textarea class="sidebar-textarea" id="t2i-prompt" placeholder="简单描述即可，AI 会帮你优化&#10;例如：一只猫在草地上" rows="4"></textarea>
+          <div id="t2i-templates" class="templates-wrap"></div>
+        </div>
+
+        <!-- 生成按钮（提升到参数前面） -->
+        <div class="sidebar-section">
+          <button class="btn btn--primary btn--generate" id="btn-t2i">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+            生成
+          </button>
+        </div>
+
+        <!-- 参数设置（可折叠） -->
+        <details class="sidebar-details">
+          <summary class="sidebar-summary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            参数设置
+          </summary>
+          <div class="sidebar-params">
+            <div class="param-row">
+              <label class="param-label" for="t2i-size">尺寸</label>
+              <select class="param-select" id="t2i-size">
+                <option value="1024x1024">1024×1024 方形</option>
+                <option value="768x1360">768×1360 竖版</option>
+                <option value="896x1184">896×1184 竖版</option>
+                <option value="1360x768">1360×768 横版</option>
+                <option value="1184x896">1184×896 横版</option>
+              </select>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="t2i-model">模型</label>
+              <select class="param-select" id="t2i-model">
+                <option value="step-image-edit-2">step-image-edit-2</option>
+              </select>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="t2i-steps">步数</label>
+              <input class="param-input" type="number" id="t2i-steps" value="8" min="1" max="50">
+              <span class="param-hint" title="默认 8，步数越大画面越精细但更慢">默认 8</span>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="t2i-cfg">CFG</label>
+              <input class="param-input" type="number" id="t2i-cfg" value="1.0" min="1" max="10" step="0.1">
+              <span class="param-hint" title="默认 1.0，越高越严格遵循提示词">默认 1.0</span>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="t2i-seed">种子</label>
+              <input class="param-input" type="number" id="t2i-seed" placeholder="随机" min="0" max="2147483647">
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="t2i-batch">批量</label>
+              <select class="param-select" id="t2i-batch">
+                <option value="1">1 张</option>
+                <option value="2">2 张</option>
+                <option value="3">3 张</option>
+                <option value="4">4 张</option>
+              </select>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="t2i-textmode">文字优化</label>
+              <select class="param-select" id="t2i-textmode">
+                <option value="true">开启</option>
+                <option value="false">关闭</option>
+              </select>
+              <span class="param-hint" title="开启后文字渲染更准确，建议图中放 4-6 个大字">建议 4-6 字</span>
+            </div>
+            <div class="param-row param-row--full">
+              <label class="param-label" for="t2i-neg">负面提示词</label>
+              <input class="param-input" type="text" id="t2i-neg" placeholder="如：低质量，模糊">
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ═══ 图片编辑面板 ═══ -->
+      <section class="sidebar-panel" id="panel-edit" role="tabpanel" hidden>
+
+        <!-- 提示词输入 -->
+        <div class="sidebar-section">
+          <label class="sidebar-label" for="ed-prompt">编辑描述</label>
+          <textarea class="sidebar-textarea" id="ed-prompt" placeholder="简单描述修改需求&#10;例如：给猫戴个蝴蝶结" rows="4"></textarea>
+        </div>
+
+        <!-- 输入图片 -->
+        <div class="sidebar-section">
+          <label class="sidebar-label">输入图片</label>
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="ed-file" accept="image/*" aria-label="上传要编辑的图片">
+            <div class="upload-zone-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p id="upload-text">点击或拖拽图片到此处</p>
+            </div>
+          </div>
+          <button class="btn btn--ghost btn--sm" id="btn-ed-gallery" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            从历史选择
+          </button>
+        </div>
+
+        <!-- 编辑风格 -->
+        <div class="sidebar-section">
+          <label class="sidebar-label">编辑风格</label>
+          <div class="style-chips" id="ed-style-chips" role="group" aria-label="编辑风格">
+            <button type="button" class="chip active" data-style="none" aria-pressed="true">默认</button>
+            <button type="button" class="chip" data-style="enhance" aria-pressed="false">画质增强</button>
+            <button type="button" class="chip" data-style="beauty" aria-pressed="false">人像美颜</button>
+            <button type="button" class="chip" data-style="avatar_biz" aria-pressed="false">职业形象照</button>
+            <button type="button" class="chip" data-style="avatar_art" aria-pressed="false">文艺头像</button>
+            <button type="button" class="chip" data-style="avatar_cyber" aria-pressed="false">赛博朋克</button>
+            <button type="button" class="chip" data-style="avatar_guofeng" aria-pressed="false">国风古装</button>
+            <button type="button" class="chip" data-style="colorize" aria-pressed="false">老照片上色</button>
+            <button type="button" class="chip" data-style="restore" aria-pressed="false">老照片修复</button>
+            <button type="button" class="chip" data-style="vintage" aria-pressed="false">复古胶片</button>
+            <button type="button" class="chip" data-style="bg_replace" aria-pressed="false">换背景</button>
+            <button type="button" class="chip" data-style="remove" aria-pressed="false">去背景</button>
+            <button type="button" class="chip" data-style="blur_bg" aria-pressed="false">背景虚化</button>
+          </div>
+        </div>
+
+        <!-- 生成按钮 -->
+        <div class="sidebar-section">
+          <button class="btn btn--primary btn--generate" id="btn-edit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+            开始编辑
+          </button>
+        </div>
+
+        <!-- 参数设置（可折叠） -->
+        <details class="sidebar-details">
+          <summary class="sidebar-summary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            参数设置
+          </summary>
+          <div class="sidebar-params">
+            <div class="param-row">
+              <label class="param-label" for="ed-quality">清晰度</label>
+              <input class="param-range" type="range" id="ed-quality" value="8" min="1" max="50" step="1">
+              <span class="param-hint" id="ed-quality-label">8</span>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="ed-cfg">CFG</label>
+              <input class="param-input" type="number" id="ed-cfg" value="1.0" min="1" max="10" step="0.1">
+              <span class="param-hint" title="默认 1.0，编辑建议 1.0~3.0">默认 1.0</span>
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="ed-seed">种子</label>
+              <input class="param-input" type="number" id="ed-seed" placeholder="随机" min="0" max="2147483647">
+            </div>
+            <div class="param-row">
+              <label class="param-label" for="ed-textmode">文字优化</label>
+              <select class="param-select" id="ed-textmode">
+                <option value="true">开启</option>
+                <option value="false">关闭</option>
+              </select>
+              <span class="param-hint" title="开启后文字渲染更准确，建议图中放 4-6 个大字">建议 4-6 字</span>
+            </div>
+            <div class="param-row param-row--full">
+              <label class="param-label" for="ed-neg">负面提示词</label>
+              <input class="param-input" type="text" id="ed-neg" placeholder="如：低质量，模糊">
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </aside>
+
+    <!-- ═══ 中间：预览区 ═══ -->
+    <div class="preview-panel">
+      <div class="preview-card">
+        <div class="preview-area" id="preview-area">
+          <div class="preview-placeholder" id="preview-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <p id="preview-placeholder-text">输入描述后点击生成</p>
+          </div>
+          <div class="loading-overlay" id="preview-loading">
+            <div class="spinner"></div>
+            <span class="loading-text" id="preview-loading-text">AI 正在绘制中...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 右侧：历史记录 ═══ -->
+    <aside class="history-panel">
+      <div class="history-header">
+        <h3 class="history-title" id="history-title">生成历史</h3>
+        <div class="history-actions">
+          <button class="btn btn--ghost btn--sm" id="btn-refresh-history" title="刷新历史">↻</button>
+        </div>
+      </div>
+      <div class="history-list" id="history-grid"></div>
+      <div class="history-pager" id="history-pager"></div>
+    </aside>
+  </main>
+</div>
+
+<script type="module" src="/static/js/main.js?v=3"></script>
+</body>
+</html>

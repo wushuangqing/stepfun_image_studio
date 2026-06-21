@@ -1,0 +1,277 @@
+{
+  "festival": [
+    {
+      "id": "festival_0",
+      "name": "新年快乐",
+      "image": "/static/templates/festival_0.webp"
+    },
+    {
+      "id": "festival_1",
+      "name": "春节大吉",
+      "image": "/static/templates/festival_1.webp"
+    },
+    {
+      "id": "festival_2",
+      "name": "元宵节",
+      "image": "/static/templates/festival_2.webp"
+    },
+    {
+      "id": "festival_3",
+      "name": "情人节",
+      "image": "/static/templates/festival_3.webp"
+    },
+    {
+      "id": "festival_4",
+      "name": "妇女节",
+      "image": "/static/templates/festival_4.webp"
+    },
+    {
+      "id": "festival_5",
+      "name": "清明节",
+      "image": "/static/templates/festival_5.webp"
+    },
+    {
+      "id": "festival_6",
+      "name": "端午节",
+      "image": "/static/templates/festival_6.webp"
+    },
+    {
+      "id": "festival_7",
+      "name": "中秋节",
+      "image": "/static/templates/festival_7.webp"
+    },
+    {
+      "id": "festival_8",
+      "name": "重阳节",
+      "image": "/static/templates/festival_8.webp"
+    },
+    {
+      "id": "festival_9",
+      "name": "父亲节",
+      "image": "/static/templates/festival_9.webp"
+    },
+    {
+      "id": "festival_10",
+      "name": "母亲节",
+      "image": "/static/templates/festival_10.webp"
+    },
+    {
+      "id": "festival_11",
+      "name": "教师节",
+      "image": "/static/templates/festival_11.webp"
+    },
+    {
+      "id": "festival_12",
+      "name": "圣诞快乐",
+      "image": "/static/templates/festival_12.webp"
+    },
+    {
+      "id": "festival_13",
+      "name": "元旦快乐",
+      "image": "/static/templates/festival_13.webp"
+    },
+    {
+      "id": "festival_14",
+      "name": "生日祝福",
+      "image": "/static/templates/festival_14.webp"
+    }
+  ],
+  "photo": [
+    {
+      "id": "photo_0",
+      "name": "人像特写",
+      "image": "/static/templates/photo_0.webp"
+    },
+    {
+      "id": "photo_1",
+      "name": "风景全景",
+      "image": "/static/templates/photo_1.webp"
+    },
+    {
+      "id": "photo_2",
+      "name": "静物产品",
+      "image": "/static/templates/photo_2.webp"
+    },
+    {
+      "id": "photo_3",
+      "name": "城市街拍",
+      "image": "/static/templates/photo_3.webp"
+    }
+  ],
+  "pet": [
+    {
+      "id": "pet_0",
+      "name": "猫咪特写",
+      "image": "/static/templates/pet_0.webp"
+    },
+    {
+      "id": "pet_1",
+      "name": "狗狗户外",
+      "image": "/static/templates/pet_1.webp"
+    },
+    {
+      "id": "pet_2",
+      "name": "宠物油画",
+      "image": "/static/templates/pet_2.webp"
+    },
+    {
+      "id": "pet_3",
+      "name": "萌宠日常",
+      "image": "/static/templates/pet_3.webp"
+    }
+  ],
+  "food": [
+    {
+      "id": "food_0",
+      "name": "中餐菜品",
+      "image": "/static/templates/food_0.webp"
+    },
+    {
+      "id": "food_1",
+      "name": "咖啡甜点",
+      "image": "/static/templates/food_1.webp"
+    },
+    {
+      "id": "food_2",
+      "name": "日料刺身",
+      "image": "/static/templates/food_2.webp"
+    },
+    {
+      "id": "food_3",
+      "name": "火锅烧烤",
+      "image": "/static/templates/food_3.webp"
+    }
+  ],
+  "ecommerce": [
+    {
+      "id": "ecommerce_0",
+      "name": "白底主图",
+      "image": "/static/templates/ecommerce_0.webp"
+    },
+    {
+      "id": "ecommerce_1",
+      "name": "服装展示",
+      "image": "/static/templates/ecommerce_1.webp"
+    },
+    {
+      "id": "ecommerce_2",
+      "name": "美妆产品",
+      "image": "/static/templates/ecommerce_2.webp"
+    },
+    {
+      "id": "ecommerce_3",
+      "name": "3C数码",
+      "image": "/static/templates/ecommerce_3.webp"
+    }
+  ],
+  "anime": [
+    {
+      "id": "anime_0",
+      "name": "二次元角色",
+      "image": "/static/templates/anime_0.webp"
+    },
+    {
+      "id": "anime_1",
+      "name": "奇幻场景",
+      "image": "/static/templates/anime_1.webp"
+    },
+    {
+      "id": "anime_2",
+      "name": "机甲战士",
+      "image": "/static/templates/anime_2.webp"
+    },
+    {
+      "id": "anime_3",
+      "name": "动漫海报",
+      "image": "/static/templates/anime_3.webp"
+    }
+  ],
+  "social": [
+    {
+      "id": "social_0",
+      "name": "小红书封面",
+      "image": "/static/templates/social_0.webp"
+    },
+    {
+      "id": "social_1",
+      "name": "朋友圈风景",
+      "image": "/static/templates/social_1.webp"
+    },
+    {
+      "id": "social_2",
+      "name": "抖音封面",
+      "image": "/static/templates/social_2.webp"
+    },
+    {
+      "id": "social_3",
+      "name": "生活vlog",
+      "image": "/static/templates/social_3.webp"
+    }
+  ],
+  "illustration": [
+    {
+      "id": "illustration_0",
+      "name": "儿童绘本",
+      "image": "/static/templates/illustration_0.webp"
+    },
+    {
+      "id": "illustration_1",
+      "name": "扁平图标",
+      "image": "/static/templates/illustration_1.webp"
+    },
+    {
+      "id": "illustration_2",
+      "name": "国潮插画",
+      "image": "/static/templates/illustration_2.webp"
+    },
+    {
+      "id": "illustration_3",
+      "name": "概念设计",
+      "image": "/static/templates/illustration_3.webp"
+    }
+  ],
+  "graphic": [
+    {
+      "id": "graphic_0",
+      "name": "咖啡店 Logo",
+      "image": "/static/templates/graphic_0.webp"
+    },
+    {
+      "id": "graphic_1",
+      "name": "科技公司 Logo",
+      "image": "/static/templates/graphic_1.webp"
+    },
+    {
+      "id": "graphic_2",
+      "name": "餐饮 Logo",
+      "image": "/static/templates/graphic_2.webp"
+    },
+    {
+      "id": "graphic_3",
+      "name": "时尚品牌 Logo",
+      "image": "/static/templates/graphic_3.webp"
+    }
+  ],
+  "creative": [
+    {
+      "id": "creative_0",
+      "name": "超现实",
+      "image": "/static/templates/creative_0.webp"
+    },
+    {
+      "id": "creative_1",
+      "name": "赛博朋克",
+      "image": "/static/templates/creative_1.webp"
+    },
+    {
+      "id": "creative_2",
+      "name": "故障艺术",
+      "image": "/static/templates/creative_2.webp"
+    },
+    {
+      "id": "creative_3",
+      "name": "概念艺术",
+      "image": "/static/templates/creative_3.webp"
+    }
+  ]
+}

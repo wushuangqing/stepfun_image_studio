@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff7b4f"/>
+      <stop offset="100%" stop-color="#e85d3a"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="16" y1="10" x2="32" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#fff" stop-opacity=".7"/>
+    </linearGradient>
+  </defs>
+  <!-- 圆角方形背景 -->
+  <rect width="48" height="48" rx="12" fill="url(#bg)"/>
+  <!-- 主星芒（4角，AI 生成的魔法感） -->
+  <path d="M24 8 L26.5 21.5 L40 24 L26.5 26.5 L24 40 L21.5 26.5 L8 24 L21.5 21.5 Z" fill="url(#spark)"/>
+  <!-- 左上小星芒 -->
+  <path d="M14 12 L15.2 16.8 L20 18 L15.2 19.2 L14 24 L12.8 19.2 L8 18 L12.8 16.8 Z" fill="#fff" opacity=".5"/>
+  <!-- 右下小星芒 -->
+  <path d="M36 30 L37 33.5 L40.5 34.5 L37 35.5 L36 39 L35 35.5 L31.5 34.5 L35 33.5 Z" fill="#fff" opacity=".4"/>
+  <!-- 中心光点 -->
+  <circle cx="24" cy="24" r="3" fill="#ff7b4f" opacity=".9"/>
+  <circle cx="24" cy="24" r="1.5" fill="#fff" opacity=".9"/>
+</svg>
