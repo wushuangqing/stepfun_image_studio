@@ -17,6 +17,18 @@
 
 ---
 
+## 🖼️ 界面预览
+
+### 文生图
+
+![文生图界面](docs/screenshots/text2img-preview.png)
+
+### 图片编辑
+
+![图片编辑界面](docs/screenshots/image-edit-preview.png)
+
+---
+
 ## ✨ 功能介绍
 
 ### 🎨 文生图

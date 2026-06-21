@@ -18,6 +18,18 @@ No account registration required — just bring your own API Key.
 
 ---
 
+## 🖼️ Screenshots
+
+### Text-to-Image
+
+![Text-to-Image Interface](docs/screenshots/text2img-preview.png)
+
+### Image Editing
+
+![Image Editing Interface](docs/screenshots/image-edit-preview.png)
+
+---
+
 ## Features
 
 ### Text-to-Image
