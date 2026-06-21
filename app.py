@@ -36,9 +36,10 @@ def create_app() -> Flask:
 
 
 if __name__ == "__main__":
-    log.info("StepFun Image Studio starting on http://%s:%d", settings.FLASK_HOST, settings.FLASK_PORT)
+    log.info("StepFun Image Studio starting on https://%s:%d", settings.FLASK_HOST, settings.FLASK_PORT)
     create_app().run(
         host=settings.FLASK_HOST,
         port=settings.FLASK_PORT,
         debug=settings.FLASK_DEBUG,
+        ssl_context='adhoc',
     )
